@@ -15,6 +15,7 @@ import yaml  # NEW: Import yaml
 
 # Import ConfigManager components for saving config
 from kbmanager.config_manager import APP_CONFIG_DIR, CONFIG_FILE_NAMES
+from security import safe_command
 
 
 class SetupWizard:
@@ -94,8 +95,7 @@ class SetupWizard:
         if not self.check_generator_installed():
             click.echo("\n📦 Installing API generator (openapi-python-client)...")
             try:
-                subprocess.run(
-                    [
+                safe_command.run(subprocess.run, [
                         sys.executable,
                         "-m",
                         "pip",
@@ -238,7 +238,7 @@ class SetupWizard:
                 '--overwrite'
             ]
             click.echo(f"  Running: {' '.join(cmd)}")
-            result = subprocess.run(cmd, capture_output=True, text=True, check=False)  # check=False for robustness
+            result = safe_command.run(subprocess.run, cmd, capture_output=True, text=True, check=False)  # check=False for robustness
 
             ###
             # TODO: I am purposely suppressing the error here because the OWUI client generation fails for the full client
