@@ -15,6 +15,7 @@ import yaml  # NEW: Import yaml
 
 # Import ConfigManager components for saving config
 from kbmanager.config_manager import APP_CONFIG_DIR, CONFIG_FILE_NAMES
+from security import safe_requests
 
 
 class SetupWizard:
@@ -154,7 +155,7 @@ class SetupWizard:
     def _download_file(self, url: str, target_filename: str) -> Optional[Path]:
         # ... (same as before) ...
         try:
-            response = requests.get(url, timeout=10)
+            response = safe_requests.get(url, timeout=10)
             response.raise_for_status()
 
             temp_path = Path.cwd() / target_filename
